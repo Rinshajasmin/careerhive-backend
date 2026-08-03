@@ -1,0 +1,19 @@
+export type UserRole = "candidate" | "recruiter" | "admin";
+
+export type UserStatus = "active" | "suspended" | "deleted";
+
+export interface ILocation {
+  country: string;
+  state: string;
+}
+
+export interface IUser {
+  userName: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  status: UserStatus;
+  location: ILocation;
+  isVerified: boolean;
+  profilePicture?: string;
+}

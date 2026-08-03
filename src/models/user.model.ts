@@ -1,0 +1,65 @@
+import { Schema, model, HydratedDocument } from "mongoose";
+import { IUser } from "../interfaces/user.interface";
+
+// This represents a MongoDB document with Mongoose methods
+export type UserDocument = HydratedDocument<IUser>;
+
+const userSchema = new Schema<IUser>(
+  {
+    userName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+
+    password: {
+      type: String,
+      required: true,
+      select: false, // Hide password by default
+    },
+
+    role: {
+      type: String,
+      enum: ["candidate", "recruiter", "admin"],
+      default: "candidate",
+    },
+
+    status: {
+      type: String,
+      enum: ["active", "suspended", "deleted"],
+      default: "active",
+    },
+
+    location: {
+      country: {
+        type: String,
+      },
+      state: {
+        type: String,
+      },
+    },
+
+    profilePicture: {
+      type: String,
+      default: "",
+    },
+
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+export const User = model<IUser>("User", userSchema);
