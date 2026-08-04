@@ -1,7 +1,7 @@
 import { Schema, model, HydratedDocument } from "mongoose";
 import { IUser } from "../interfaces/user.interface";
 
-// This represents a MongoDB document with Mongoose methods
+// A MongoDB document managed by Mongoose. It includes all IUser fields plus database-specific fields (_id, timestamps, Mongoose methods, etc.).
 export type UserDocument = HydratedDocument<IUser>;
 
 const userSchema = new Schema<IUser>(
