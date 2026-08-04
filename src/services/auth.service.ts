@@ -24,6 +24,7 @@ class AuthService {
     if (!user) {
       throw new Error("Invalid email or password");
     }
+    
     const isPasswordCorrect = await bcrypt.compare(
       loginData.password,
       user.password,

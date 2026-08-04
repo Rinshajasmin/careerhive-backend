@@ -28,7 +28,7 @@ class AuthController{
         }
         catch(error){
            return res.status(400).json({
-            message: error instanceof Error?error:"something went erong",
+            message: error instanceof Error?error.message:"something went erong",
             
            })
         }
