@@ -1,4 +1,4 @@
-export type UserRole = "candidate" | "recruiter" | "admin";
+export type UserRole = "freelancer" | "recruiter" | "admin";
 
 export type UserStatus = "active" | "suspended" | "deleted";
 

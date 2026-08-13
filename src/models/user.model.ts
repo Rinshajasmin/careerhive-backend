@@ -28,8 +28,8 @@ const userSchema = new Schema<IUser>(
 
     role: {
       type: String,
-      enum: ["candidate", "recruiter", "admin"],
-      default: "candidate",
+      enum: ["freelancer", "recruiter", "admin"],
+      default: "freelancer",
     },
 
     status: {
