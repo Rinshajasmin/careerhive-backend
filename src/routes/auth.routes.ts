@@ -1,4 +1,4 @@
-import authController from "../controllers/auth.controller";
+import {authController }from "../container";
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
 
