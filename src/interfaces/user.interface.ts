@@ -10,8 +10,8 @@ export interface ILocation {
 export interface IUser {
   userName: string;
   email: string;
-  password: string;
-  role: UserRole;
+googleId?: string;
+password?: string;  role: UserRole;
   status: UserStatus;
   location: ILocation;
   isVerified: boolean;

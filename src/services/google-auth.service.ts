@@ -1,0 +1,76 @@
+import { IGoogleAuthProvider } from "../interfaces/google-auth-provider.interface";
+import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
+import { generateToken } from "../utils/jwt";
+import { UserRole } from "../interfaces/user.interface";
+import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
+
+
+export class GoogleAuthService {
+  constructor(
+    private googleAuthProvider: IGoogleAuthProvider,
+    private userRepository: IUserRepository
+  ) {}
+
+  getAuthorizationUrl(state: string): string {
+  return this.googleAuthProvider.getAuthorizationUrl(state);
+}
+
+  async authenticate(code: string, role?: UserRole) {
+  const googleUser =
+    await this.googleAuthProvider.getUserFromCode(code);
+
+  // 1. Check Google ID
+  let user = await this.userRepository.findByGoogleId(
+    googleUser.googleId
+  );
+
+  // 2. If Google ID isn't linked, check email
+  if (!user) {
+    user = await this.userRepository.findByEmail(
+      googleUser.email
+    );
+
+    // Existing CareerHive account → link Google
+    if (user) {
+      user = await this.userRepository.linkGoogleAccount(
+        user._id.toString(),
+        googleUser.googleId
+      );
+    }
+  }
+
+  // 3. User doesn't exist
+  if (!user) {
+    // LOGIN
+    if (!role) {
+  throw new GoogleAccountNotFoundError();
+}
+
+    // SIGNUP
+    user = await this.userRepository.create({
+      userName: googleUser.name,
+      email: googleUser.email,
+      googleId: googleUser.googleId,
+      role,
+      status: "active",
+      location: {
+        country: "",
+        state: "",
+      },
+      isVerified: true,
+      profilePicture: googleUser.profilePicture || "",
+    });
+  }
+
+  // 4. Generate CareerHive JWT
+  const token = generateToken(
+    user._id.toString(),
+    user.role
+  );
+
+  return {
+    token,
+    user,
+  };
+}
+}

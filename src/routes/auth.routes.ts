@@ -1,4 +1,4 @@
-import {authController }from "../container";
+import {authController,googleAuthController }from "../container";
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
 
@@ -7,6 +7,10 @@ const router = Router();
 router.post('/register',authController.register);
 router.post("/verify-otp", authController.verifyOtp);
 router.post('/login',authController.login);
+
+router.get("/google", googleAuthController.startGoogleAuth);
+router.get("/google/callback",googleAuthController.googleCallback);
+
 router.get('/profile',authenticate,authController.profile);
 router.post('/resend-otp',authController.resendOtp)
 export default router;

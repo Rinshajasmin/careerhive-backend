@@ -22,9 +22,14 @@ const userSchema = new Schema<IUser>(
 
     password: {
       type: String,
-      required: true,
+      required: false,
       select: false, // Hide password by default
     },
+    googleId: {
+  type: String,
+  unique: true,
+  sparse: true,
+},
 
     role: {
       type: String,

@@ -51,9 +51,9 @@ export class AuthService {
 
   async login(loginData: ILoginUser): Promise<LoginResponse> {
     const user = await this.userRepository.findByEmail(loginData.email);
-    if (!user) {
-      throw new Error("Invalid email or password");
-    }
+    if (!user || !user.password) {
+  throw new Error("Invalid email or password");
+}
 
     const isPasswordCorrect = await bcrypt.compare(
       loginData.password,
