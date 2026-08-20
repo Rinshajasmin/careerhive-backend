@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import "dotenv/config";
 import express, { Request, Response } from "express";
 import cors from "cors";
@@ -8,10 +9,16 @@ import authRouter from "./routes/auth.routes";
 
 
 const app = express(); 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
 
+app.use(cors({
+  origin: "http://localhost:5173", 
+  credentials: true,               // allows cookies to be sent
+}));
 
-app.use(cors());
+//app.use(cors());
+app.use(cookieParser());
+
 app.use(express.json());
 connectDB();
 

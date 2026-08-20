@@ -79,20 +79,53 @@ export class AuthController {
     }
   }
 
-   login =async(req: Request, res: Response) =>{
-    try {
-      const userData = req.body;
-      const user = await this.authService.login(userData);
-      return res.status(200).json({
-        message: "login successful",
-        data: user,
-      });
-    } catch (error) {
-      return res.status(400).json({
-        message: error instanceof Error ? error.message : "something went wrong",
-      });
-    }
+  //  login =async(req: Request, res: Response) =>{
+  //   try {
+  //     const userData = req.body;
+  //     const user = await this.authService.login(userData);
+  //     return res.status(200).json({
+  //       message: "login successful",
+  //       data: user,
+  //     });
+  //   } catch (error) {
+  //     return res.status(400).json({
+  //       message: error instanceof Error ? error.message : "something went wrong",
+  //     });
+  //   }
+  // }
+
+  login = async (req: Request, res: Response) => {
+  try {
+    const userData = req.body;
+    const result = await this.authService.login(userData);
+
+    res.cookie("token", result.token, {
+      httpOnly: true,
+      secure: false,       // true only in production (needs https)
+      sameSite: "lax",
+      maxAge: 24 * 60 * 60 * 1000, // 1 day
+    });
+
+    return res.status(200).json({
+      message: "login successful",
+      data: { user: result.user }, // no token here anymore
+    });
+  } catch (error) {
+    return res.status(400).json({
+      message: error instanceof Error ? error.message : "something went wrong",
+    });
   }
+};
+logout = async (req: Request, res: Response) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+  });
+
+  return res.status(200).json({
+    message: "logged out successfully",
+  });
+};
 
   async profile(req: Request, res: Response) {
     return res.status(200).json({

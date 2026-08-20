@@ -63,16 +63,30 @@ export class GoogleAuthController {
 
         const result = await this.googleAuthService.authenticate(code, role);
 
+        res.cookie("token", result.token, {
+          httpOnly: true,
+          secure: false,
+          sameSite: "lax",
+          maxAge: 24 * 60 * 60 * 1000,
+        });
+
         return res.redirect(
-          `${process.env.FRONTEND_URL}/auth/google/success?token=${result.token}`,
+          `${process.env.FRONTEND_URL}/auth/google/success`,
         );
       }
 
       // Login does not require a role
       const result = await this.googleAuthService.authenticate(code);
 
+      res.cookie("token", result.token, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000,
+      });
+
       return res.redirect(
-        `${process.env.FRONTEND_URL}/auth/google/success?token=${result.token}`,
+        `${process.env.FRONTEND_URL}/auth/google/success`,
       );
     } catch (error) {
       if (error instanceof GoogleAccountNotFoundError) {
