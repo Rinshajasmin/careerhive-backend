@@ -4,6 +4,7 @@ import { generateOtp } from "../utils/otp";
 import { EmailVerification } from "../models/emailVerification.model";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
 import { ILoginUser, LoginResponse } from "../interfaces/login.interface";
+import { UserDocument } from "../models/user.model";
 import { generateToken } from "../utils/jwt";
 import emailService from "./email.service";
 
@@ -68,4 +69,13 @@ export class AuthService {
       user,
     };
   }
+  async getProfile(userId: string): Promise<UserDocument> {
+  const user = await this.userRepository.findById(userId);
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  return user;
+}
 }

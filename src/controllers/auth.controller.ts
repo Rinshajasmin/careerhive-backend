@@ -103,7 +103,7 @@ export class AuthController {
       httpOnly: true,
       secure: false,       // true only in production (needs https)
       sameSite: "lax",
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      maxAge: 7*24 * 60 * 60 * 1000, // 1 day
     });
 
     return res.status(200).json({
@@ -127,10 +127,26 @@ logout = async (req: Request, res: Response) => {
   });
 };
 
-  async profile(req: Request, res: Response) {
+ profile = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const user = await this.authService.getProfile(
+      req.user.userID
+    );
+
     return res.status(200).json({
-      message: "Protected route accessed successfully",
-      user: req.user,
+      message: "Profile fetched successfully",
+      user,
+    });
+  } catch (error) {
+    return res.status(404).json({
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to fetch profile",
     });
   }
+};
 }

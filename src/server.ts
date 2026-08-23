@@ -4,7 +4,7 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import connectDB from "./config/db";
 import authRouter from "./routes/auth.routes";
-
+import adminRoutes from "./routes/admin.routes";
 
 
 
@@ -23,6 +23,7 @@ app.use(express.json());
 connectDB();
 
 app.use('/auth',authRouter)
+app.use("/admin", adminRoutes);
 
 
 

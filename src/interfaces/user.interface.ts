@@ -1,6 +1,6 @@
 export type UserRole = "freelancer" | "recruiter" | "admin";
 
-export type UserStatus = "active" | "suspended" | "deleted";
+export type UserStatus = "active" | "suspended" | "deleted"|"pending";
 
 export interface ILocation {
   country: string;

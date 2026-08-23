@@ -1,5 +1,5 @@
 import { User, UserDocument } from "../models/user.model";
-import { IUser } from "../interfaces/user.interface";
+import { IUser, UserStatus } from "../interfaces/user.interface";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
 
 export class UserRepository implements IUserRepository {
@@ -30,4 +30,38 @@ async linkGoogleAccount(
   async create(userData: IUser): Promise<UserDocument> {
     return User.create(userData);
   }
+
+  async findPendingRecruiters(): Promise<UserDocument[]> {
+  return User.find({
+    role: "recruiter",
+    status: "pending",
+  });
+  
+}
+async findRecruiters(): Promise<UserDocument[]> {
+  return User.find({
+    role: "recruiter",
+  });
+}
+async updateStatus(
+  userId: string,
+  status: UserStatus
+): Promise<UserDocument> {
+  const user = await User.findByIdAndUpdate(
+    userId,
+    { status },
+    { new: true }
+  );
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  return user;
+}
+async findById(
+  userId: string
+): Promise<UserDocument | null> {
+  return User.findById(userId);
+}
 }

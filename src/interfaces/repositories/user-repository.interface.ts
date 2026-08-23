@@ -1,6 +1,5 @@
 import { UserDocument } from "../../models/user.model";
-import { IUser } from "../user.interface";
-
+import { IUser, UserStatus } from "../user.interface";
 export interface IUserRepository {
   findByEmail(email: string): Promise<UserDocument | null>;
   findByGoogleId(googleId: string): Promise<UserDocument | null>;
@@ -10,4 +9,17 @@ export interface IUserRepository {
   userId: string,
   googleId: string
 ): Promise<UserDocument>;
+
+  findPendingRecruiters(): Promise<UserDocument[]>;
+
+  findRecruiters(): Promise<UserDocument[]>;
+  
+  updateStatus(
+  userId: string,
+  status: UserStatus
+): Promise<UserDocument>;
+
+findById(
+  userId: string
+): Promise<UserDocument | null>;
 }

@@ -1,6 +1,8 @@
 import {authController,googleAuthController }from "../container";
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
+import { requireApprovedRecruiter } from "../middlewares/recruiterApproval.middleware";
+
 
 const router = Router();
 
@@ -11,6 +13,18 @@ router.post("/logout", authController.logout);
 
 router.get("/google", googleAuthController.startGoogleAuth);
 router.get("/google/callback",googleAuthController.googleCallback);
+
+
+// router.get(
+//   "/test-access",
+//   authenticate,
+//   requireApprovedRecruiter,
+//   (req, res) => {
+//     return res.status(200).json({
+//       message: "You are an approved recruiter. Access granted.",
+//     });
+//   }
+// ); // test route
 
 router.get('/profile',authenticate,authController.profile);
 router.post('/resend-otp',authController.resendOtp)

@@ -68,7 +68,10 @@ export class OtpService implements IOtpService {
       email: verification.email,
       password: verification.password!,
       role: verification.role!,
-      status: "active",
+      status:
+      verification.role === "recruiter"
+    ? "pending"
+    : "active",
       location: {
         country: "",
         state: "",
