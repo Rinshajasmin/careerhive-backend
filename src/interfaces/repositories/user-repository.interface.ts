@@ -13,10 +13,16 @@ export interface IUserRepository {
   findPendingRecruiters(): Promise<UserDocument[]>;
 
   findRecruiters(): Promise<UserDocument[]>;
+  findFreelancers(): Promise<UserDocument[]>;
   
   updateStatus(
   userId: string,
   status: UserStatus
+): Promise<UserDocument>;
+
+updateBlockStatus(
+  userId: string,
+  isBlocked: boolean
 ): Promise<UserDocument>;
 
 findById(

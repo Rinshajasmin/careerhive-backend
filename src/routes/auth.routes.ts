@@ -2,6 +2,7 @@ import {authController,googleAuthController }from "../container";
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
 import { requireApprovedRecruiter } from "../middlewares/recruiterApproval.middleware";
+import { checkUserBlocked } from "../middlewares/checkUserBlocked.middleware";
 
 
 const router = Router();
@@ -26,6 +27,6 @@ router.get("/google/callback",googleAuthController.googleCallback);
 //   }
 // ); // test route
 
-router.get('/profile',authenticate,authController.profile);
+router.get('/profile',authenticate,checkUserBlocked,authController.profile);
 router.post('/resend-otp',authController.resendOtp)
 export default router;

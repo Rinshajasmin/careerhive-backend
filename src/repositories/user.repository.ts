@@ -43,6 +43,12 @@ async findRecruiters(): Promise<UserDocument[]> {
     role: "recruiter",
   });
 }
+
+async findFreelancers(): Promise<UserDocument[]> {
+  return User.find({
+    role: "freelancer",
+  });
+}
 async updateStatus(
   userId: string,
   status: UserStatus
@@ -59,6 +65,24 @@ async updateStatus(
 
   return user;
 }
+
+async updateBlockStatus(
+  userId: string,
+  isBlocked: boolean
+): Promise<UserDocument> {
+  const user = await User.findByIdAndUpdate(
+    userId,
+    { isBlocked },
+    { new: true }
+  );
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  return user;
+}
+
 async findById(
   userId: string
 ): Promise<UserDocument | null> {

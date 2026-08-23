@@ -56,6 +56,11 @@ export class AdminService implements IAdminService {
 async getRecruiters() {
   return this.userRepository.findRecruiters();
 }
+
+async getFreelancers(): Promise<UserDocument[]> {
+  return this.userRepository.findFreelancers();
+}
+
 async updateRecruiterStatus(
   recruiterId: string,
   status: UserStatus
@@ -65,4 +70,25 @@ async updateRecruiterStatus(
     status
   );
 }
+
+async updateFreelancerBlockStatus(
+  userId: string,
+  isBlocked: boolean
+): Promise<UserDocument> {
+  const user = await this.userRepository.findById(userId);
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  if (user.role !== "freelancer") {
+    throw new Error("This user is not a freelancer");
+  }
+
+  return this.userRepository.updateBlockStatus(
+    userId,
+    isBlocked
+  );
+}
+
 }

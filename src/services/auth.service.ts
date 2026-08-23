@@ -50,25 +50,43 @@ export class AuthService {
     await emailService.sendOtpEmail(userData.email, otp);
   }
 
-  async login(loginData: ILoginUser): Promise<LoginResponse> {
-    const user = await this.userRepository.findByEmail(loginData.email);
-    if (!user || !user.password) {
-  throw new Error("Invalid email or password");
-}
+async login(
+  loginData: ILoginUser
+): Promise<LoginResponse> {
+  const user = await this.userRepository.findByEmail(
+    loginData.email
+  );
 
-    const isPasswordCorrect = await bcrypt.compare(
-      loginData.password,
-      user.password,
-    );
-    if (!isPasswordCorrect) {
-      throw new Error("Invalid email or password");
-    }
-    const token = generateToken(user._id.toString(), user.role);
-    return {
-      token,
-      user,
-    };
+  if (!user || !user.password) {
+    throw new Error("Invalid email or password");
   }
+
+  const isPasswordCorrect = await bcrypt.compare(
+    loginData.password,
+    user.password
+  );
+
+  if (!isPasswordCorrect) {
+    throw new Error("Invalid email or password");
+  }
+
+  // Prevent blocked users from logging in
+  if (user.isBlocked) {
+    throw new Error(
+      "Your account has been blocked."
+    );
+  }
+
+  const token = generateToken(
+    user._id.toString(),
+    user.role
+  );
+
+  return {
+    token,
+    user,
+  };
+}
   async getProfile(userId: string): Promise<UserDocument> {
   const user = await this.userRepository.findById(userId);
 

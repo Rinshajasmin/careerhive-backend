@@ -114,6 +114,29 @@ getRecruiters = async (
     });
   }
 };
+
+getFreelancers = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const freelancers =
+      await this.adminService.getFreelancers();
+
+    return res.status(200).json({
+      message: "Freelancers fetched successfully",
+      data: freelancers,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message:
+        error instanceof Error
+          ? error.message
+          : "Something went wrong",
+    });
+  }
+};
+
 updateRecruiterStatus = async (
   req: Request,
   res: Response
@@ -131,6 +154,36 @@ updateRecruiterStatus = async (
     return res.status(200).json({
       message: "Recruiter status updated successfully",
       data: recruiter,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      message:
+        error instanceof Error
+          ? error.message
+          : "Something went wrong",
+    });
+  }
+};
+
+updateFreelancerBlockStatus = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { userId } = req.params;
+    const { isBlocked } = req.body;
+
+    const freelancer =
+      await this.adminService.updateFreelancerBlockStatus(
+        userId,
+        isBlocked
+      );
+
+    return res.status(200).json({
+      message: isBlocked
+        ? "Freelancer blocked successfully"
+        : "Freelancer unblocked successfully",
+      data: freelancer,
     });
   } catch (error) {
     return res.status(400).json({

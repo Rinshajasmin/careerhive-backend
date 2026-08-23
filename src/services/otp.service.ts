@@ -77,6 +77,7 @@ export class OtpService implements IOtpService {
         state: "",
       },
       isVerified: true,
+      isBlocked: false,
       profilePicture: "",
     });
 

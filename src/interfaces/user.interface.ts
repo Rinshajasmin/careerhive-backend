@@ -11,9 +11,11 @@ export interface IUser {
   userName: string;
   email: string;
 googleId?: string;
-password?: string;  role: UserRole;
+password?: string;  
+role: UserRole;
   status: UserStatus;
   location: ILocation;
   isVerified: boolean;
   profilePicture?: string;
+  isBlocked: boolean;
 }

@@ -56,6 +56,10 @@ const userSchema = new Schema<IUser>(
       type: String,
       default: "",
     },
+    isBlocked: {
+  type: Boolean,
+  default: false,
+},
 
     isVerified: {
       type: Boolean,
