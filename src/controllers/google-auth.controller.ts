@@ -1,11 +1,12 @@
 import { Request, Response } from "express";
-import { GoogleAuthService } from "../services/google-auth.service";
 import { UserRole } from "../interfaces/user.interface";
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
 import { generateOAuthState, verifyOAuthState } from "../utils/oauth-state";
+import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
+
 
 export class GoogleAuthController {
-  constructor(private googleAuthService: GoogleAuthService) {}
+   constructor(private googleAuthService: IGoogleAuthService)  {}
 
   startGoogleAuth = (req: Request, res: Response) => {
     const { role } = req.query;

@@ -1,6 +1,8 @@
 import nodemailer from "nodemailer";
+import { IEmailService } from "../interfaces/services/email-service.interface";
 
-class EmailService {
+
+class EmailService  implements IEmailService {
   private transporter;
 
   constructor() {
@@ -42,4 +44,4 @@ class EmailService {
   }
 }
 
-export default new EmailService();
+export const emailService = new EmailService();

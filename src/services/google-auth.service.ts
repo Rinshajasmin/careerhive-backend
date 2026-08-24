@@ -3,9 +3,11 @@ import { IUserRepository } from "../interfaces/repositories/user-repository.inte
 import { generateToken } from "../utils/jwt";
 import { UserRole } from "../interfaces/user.interface";
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
+import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
 
 
-export class GoogleAuthService {
+
+export class GoogleAuthService implements IGoogleAuthService {
   constructor(
     private googleAuthProvider: IGoogleAuthProvider,
     private userRepository: IUserRepository
@@ -58,6 +60,7 @@ export class GoogleAuthService {
         state: "",
       },
       isVerified: true,
+        isBlocked: false,        
       profilePicture: googleUser.profilePicture || "",
     });
   }

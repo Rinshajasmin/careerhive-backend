@@ -2,20 +2,22 @@ import bcrypt from "bcrypt";
 import { IVerifyOtp } from "../interfaces/verify-otp.interface";
 import { IOtpService } from "../interfaces/services/otp-service.interface";
 import { generateOtp } from "../utils/otp";
-import { EmailVerification } from "../models/emailVerification.model";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
-import emailService from "./email.service";
+import {emailService} from "./email.service";
+import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
+import { IEmailService } from "../interfaces/services/email-service.interface";
 
 export class OtpService implements IOtpService {
     constructor(
-    private userRepository: IUserRepository
+    private userRepository: IUserRepository,
+    private emailVerificationRepository: IEmailVerificationRepository,
+    private emailService: IEmailService
+  
   ) {}
 
   async resendOtp(email: string): Promise<void> {
-    const verification = await EmailVerification.findOne({
-      email,
-      purpose: "signup",
-    });
+   const verification =
+  await this.emailVerificationRepository.findSignupVerification(email);
 
     if (!verification) {
       throw new Error("Signup request not found");
@@ -25,31 +27,29 @@ export class OtpService implements IOtpService {
 
     const otpHash = await bcrypt.hash(otp, 10);
 
-    verification.otpHash = otpHash;
-    verification.expiresAt = new Date(
-      Date.now() + 1 * 60 * 1000
-    );
-    verification.attempts = 0;
+   await this.emailVerificationRepository.updateOtp(
+  email,
+  otpHash,
+  new Date(Date.now() + 1 * 60 * 1000)
+);
 
-    await verification.save();
-
-    await emailService.sendOtpEmail(email, otp);
+    await this.emailService.sendOtpEmail(email, otp);
   }
 
   async verifyOtp(otpData: IVerifyOtp): Promise<void> {
-    const verification = await EmailVerification.findOne({
-      email: otpData.email,
-      purpose: "signup",
-    });
+    const verification =
+  await this.emailVerificationRepository.findSignupVerification(
+    otpData.email
+  );
 
     if (!verification) {
       throw new Error("Invalid OTP");
     }
 
     if (verification.expiresAt < new Date()) {
-      await EmailVerification.deleteOne({
-        _id: verification._id,
-      });
+      await this.emailVerificationRepository.deleteById(
+  verification._id.toString()
+);
 
       throw new Error("OTP has expired");
     }
@@ -81,8 +81,8 @@ export class OtpService implements IOtpService {
       profilePicture: "",
     });
 
-    await EmailVerification.deleteOne({
-      _id: verification._id,
-    });
+    await this.emailVerificationRepository.deleteById(
+  verification._id.toString()
+);
   }
 }

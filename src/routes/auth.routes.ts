@@ -3,11 +3,12 @@ import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
 import { requireApprovedRecruiter } from "../middlewares/recruiterApproval.middleware";
 import { checkUserBlocked } from "../middlewares/checkUserBlocked.middleware";
+import { validateRegister } from "../middlewares/validations/auth.validation";
 
 
 const router = Router();
 
-router.post('/register',authController.register);
+router.post('/register',  validateRegister,authController.register);
 router.post("/verify-otp", authController.verifyOtp);
 router.post('/login',authController.login);
 router.post("/logout", authController.logout);

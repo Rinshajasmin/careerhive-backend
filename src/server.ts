@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./config/db";
 import authRouter from "./routes/auth.routes";
 import adminRoutes from "./routes/admin.routes";
+import { errorHandler } from "./middlewares/error.middleware";
 
 
 
@@ -27,12 +28,12 @@ app.use("/admin", adminRoutes);
 
 
 
-
 // Test route
 app.get("/", (req: Request, res: Response) => {
   res.send("CareerHive Backend Server Running ");
 });
 
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
