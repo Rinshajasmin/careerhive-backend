@@ -8,10 +8,10 @@ import { generateToken } from "../utils/jwt";
 // import {emailService} from "./email.service";
 import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
 import { IEmailService } from "../interfaces/services/email-service.interface";
-import { ConflictError } from "../errors/conflict.error";
+import { ConflictError } from "../errors/Conflict.error";
 import { UnauthorizedError } from "../errors/Unauthorized.error";
 import { ForbiddenError } from "../errors/Forbidden.error";
-import { NotFoundError } from "../errors/notfound.error";
+import { NotFoundError } from "../errors/Notfound.error";
 
 
 export class AuthService {
@@ -65,7 +65,9 @@ async login(
   const user = await this.userRepository.findByEmail(
     loginData.email
   );
+    console.log("USER FOUND:", user);
 
+  
   if (!user || !user.password) {
     throw new UnauthorizedError("Invalid email or password");
   }

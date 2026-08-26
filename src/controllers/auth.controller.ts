@@ -39,14 +39,21 @@ export class AuthController {
   };
 
   login = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const user = await this.authService.login(req.body);
+  try {
+    const { token, user } = await this.authService.login(req.body);
 
-       return sendSuccess(res,200,"Login successful",user);
-    } catch (error) {
-      next(error);
-    }
-  };
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+
+    return sendSuccess(res, 200, "Login successful", user);
+  } catch (error) {
+    next(error);
+  }
+};
 
   logout = async (req: Request, res: Response, next: NextFunction) => {
     try {

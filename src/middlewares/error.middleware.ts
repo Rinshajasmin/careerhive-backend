@@ -3,6 +3,7 @@ import {
   Response,
   NextFunction,
 } from "express";
+import logger from "../config/logger";
 
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
 
@@ -16,7 +17,7 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  console.error(error);
+logger.error(`${error.name}: ${error.message}`);
 
   if (error instanceof GoogleAccountNotFoundError) {
     return sendError(

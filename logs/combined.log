@@ -1,0 +1,6 @@
+{"level":"error","name":"UnauthorizedError","statusCode":401,"timestamp":"2026-08-25T13:22:40.689Z"}
+{"level":"error","message":"UnauthorizedError: Invalid email or password","timestamp":"2026-08-25T13:29:22.071Z"}
+{"level":"error","message":"NotFoundError: Freelancer profile not found","timestamp":"2026-08-25T14:22:17.519Z"}
+{"level":"error","message":"NotFoundError: Freelancer profile not found","timestamp":"2026-08-25T14:22:17.548Z"}
+{"level":"error","message":"NotFoundError: Freelancer profile not found","timestamp":"2026-08-25T15:01:53.010Z"}
+{"level":"error","message":"NotFoundError: Freelancer profile not found","timestamp":"2026-08-25T15:01:53.039Z"}

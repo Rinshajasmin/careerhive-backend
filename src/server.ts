@@ -5,6 +5,8 @@ import cors from "cors";
 import connectDB from "./config/db";
 import authRouter from "./routes/auth.routes";
 import adminRoutes from "./routes/admin.routes";
+import freelancerProfileRoutes from "./routes/freelancer-profile.routes"
+import recruiterProfileRoutes from "./routes/recruiter-profile.routes"
 import { errorHandler } from "./middlewares/error.middleware";
 
 
@@ -25,6 +27,8 @@ connectDB();
 
 app.use('/auth',authRouter)
 app.use("/admin", adminRoutes);
+app.use("/freelancer/profile", freelancerProfileRoutes);
+app.use("/recruiter/profile", recruiterProfileRoutes);
 
 
 
