@@ -21,5 +21,29 @@ updateOtp(
   expiresAt: Date
 ): Promise<void>;
 
+
+// forgot-password
+
+deleteForgotPasswordVerification(
+    email: string
+  ): Promise<void>;
+
+  createForgotPasswordVerification(data: {
+    email: string;
+    otpHash: string;
+    expiresAt: Date;
+    attempts: number;
+  }): Promise<void>;
+
+  findForgotPasswordVerification(
+    email: string
+  ): Promise<any>;
+
+  updateForgotPasswordOtp(
+    email: string,
+    otpHash: string,
+    expiresAt: Date
+  ): Promise<void>;
+
 deleteById(id: string): Promise<void>;
 }

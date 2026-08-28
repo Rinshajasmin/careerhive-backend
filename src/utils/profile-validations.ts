@@ -35,8 +35,8 @@ export const validateHourlyRate = (hourlyRate: number): string | null => {
     return "Hourly rate must be a number.";
   }
 
-  if (hourlyRate < 0) {
-    return "Hourly rate cannot be negative.";
+  if (hourlyRate < 100 || hourlyRate > 1000) {
+    return "Hourly rate must be between $100 and $1000.";
   }
 
   return null;

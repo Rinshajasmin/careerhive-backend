@@ -28,4 +28,5 @@ updateBlockStatus(
 findById(
   userId: string
 ): Promise<UserDocument | null>;
-}
+
+updatePassword(email: string, hashedPassword: string): Promise<UserDocument>;}

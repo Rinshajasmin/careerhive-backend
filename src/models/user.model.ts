@@ -43,19 +43,19 @@ const userSchema = new Schema<IUser>(
       default: "active",
     },
 
-    location: {
-      country: {
-        type: String,
-      },
-      state: {
-        type: String,
-      },
-    },
+    // location: {
+    //   country: {
+    //     type: String,
+    //   },
+    //   state: {
+    //     type: String,
+    //   },
+    // },
 
-    profilePicture: {
-      type: String,
-      default: "",
-    },
+    // profilePicture: {
+    //   type: String,
+    //   default: "",
+    // },
     isBlocked: {
   type: Boolean,
   default: false,

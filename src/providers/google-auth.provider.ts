@@ -43,7 +43,7 @@ export class GoogleAuthProvider implements IGoogleAuthProvider {
       googleId: payload.sub,
       email: payload.email,
       name: payload.name || "",
-      profilePicture: payload.picture,
+     // profilePicture: payload.picture,
     };
   }
 }

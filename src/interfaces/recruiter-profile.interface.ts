@@ -8,5 +8,9 @@ export interface IRecruiterProfile {
   companyName: string;
   description?: string;
   website?: string;
-  totalJobsPosted: number;
+  linkedin?: string;
+  location?: {
+    country?: string;
+    state?: string;
+  };  totalJobsPosted: number;
 }

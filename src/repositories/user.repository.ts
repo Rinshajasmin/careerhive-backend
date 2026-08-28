@@ -1,6 +1,7 @@
 import { User, UserDocument } from "../models/user.model";
 import { IUser, UserStatus } from "../interfaces/user.interface";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
+import { NotFoundError } from "../errors/Notfound.error";
 
 export class UserRepository implements IUserRepository {
   async findByEmail(email: string): Promise<UserDocument | null> {
@@ -87,5 +88,21 @@ async findById(
   userId: string
 ): Promise<UserDocument | null> {
   return User.findById(userId);
+}
+async updatePassword(
+  email: string,
+  hashedPassword: string
+): Promise<UserDocument> {
+  const user = await User.findOneAndUpdate(
+    { email },
+    { password: hashedPassword },
+    { new: true }
+  ).select("+password");
+
+  if (!user) {
+    throw new NotFoundError("User not found");
+  }
+
+  return user;
 }
 }

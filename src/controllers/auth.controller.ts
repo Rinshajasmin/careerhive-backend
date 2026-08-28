@@ -38,6 +38,47 @@ export class AuthController {
     }
   };
 
+
+  forgotPassword = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { email } = req.body;
+
+    await this.otpService.sendForgotPasswordOtp(email);
+
+    return sendSuccess(
+      res,
+      200,
+      "Password reset OTP sent successfully"
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
+verifyForgotPasswordOtp = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await this.otpService.verifyForgotPasswordOtp(req.body);
+    return sendSuccess(res, 200, "OTP verified successfully");
+  } catch (error) {
+    next(error);
+  }
+};
+
+resetPassword = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { email, otp, newPassword } = req.body;
+
+    await this.otpService.resetPassword(email, otp, newPassword);
+
+    return sendSuccess(res, 200, "Password reset successfully");
+  } catch (error) {
+    next(error);
+  }
+};
   login = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { token, user } = await this.authService.login(req.body);

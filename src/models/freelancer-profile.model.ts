@@ -33,6 +33,15 @@ const freelancerProfileSchema = new Schema<IFreelancerProfile>(
       type: String,
       enum: ["entry", "intermediate", "expert"] satisfies ExperienceLevel[],
     },
+    
+    location: {
+      country: {
+        type: String,
+      },
+      state: {
+        type: String,
+      },
+    },
     linkedin: {
   type: String,
   trim: true,

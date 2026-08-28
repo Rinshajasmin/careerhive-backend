@@ -6,6 +6,11 @@ import { IUserRepository } from "../interfaces/repositories/user-repository.inte
 import {emailService} from "./email.service";
 import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
 import { IEmailService } from "../interfaces/services/email-service.interface";
+import { NotFoundError } from "../errors/Notfound.error";
+import { UnauthorizedError } from "../errors/Unauthorized.error";
+import { BadRequestError } from "../errors/Badrequest.error";
+import { validatePassword } from "../utils/validations";
+
 
 export class OtpService implements IOtpService {
     constructor(
@@ -72,17 +77,116 @@ export class OtpService implements IOtpService {
       verification.role === "recruiter"
     ? "pending"
     : "active",
-      location: {
-        country: "",
-        state: "",
-      },
+      // location: {
+      //   country: "",
+      //   state: "",
+      // },
       isVerified: true,
       isBlocked: false,
-      profilePicture: "",
+      //profilePicture: "",
     });
 
     await this.emailVerificationRepository.deleteById(
   verification._id.toString()
 );
   }
+
+  async sendForgotPasswordOtp(email: string): Promise<void> {
+  // Check whether the user exists
+  const user = await this.userRepository.findByEmail(email);
+
+  if (!user) {
+    throw new Error("No account found with this email");
+  }
+
+  // Remove any previous forgot-password OTP
+  await this.emailVerificationRepository
+    .deleteForgotPasswordVerification(email);
+
+  // Generate a new OTP
+  const otp = generateOtp();
+
+  // Hash the OTP
+  const otpHash = await bcrypt.hash(otp, 10);
+
+  // Set OTP expiry time
+  const expiresAt = new Date(
+    Date.now() + 1 * 60 * 1000
+  );
+
+  // Store OTP in database
+  await this.emailVerificationRepository
+    .createForgotPasswordVerification({
+      email,
+      otpHash,
+      expiresAt,
+      attempts: 0,
+    });
+
+  // Send OTP to email
+  await this.emailService.sendOtpEmail(email, otp);
+}
+async verifyForgotPasswordOtp(
+  otpData: IVerifyOtp
+): Promise<void> {
+
+  // Find forgot-password verification record
+  const verification =
+    await this.emailVerificationRepository
+      .findForgotPasswordVerification(otpData.email);
+
+  if (!verification) {
+    throw new Error("Invalid OTP");
+  }
+
+  // Check OTP expiration
+  if (verification.expiresAt < new Date()) {
+    await this.emailVerificationRepository.deleteById(
+      verification._id.toString()
+    );
+
+    throw new Error("OTP has expired");
+  }
+
+  // Compare entered OTP with hashed OTP
+  const isOtpValid = await bcrypt.compare(
+    otpData.otp,
+    verification.otpHash
+  );
+
+  if (!isOtpValid) {
+    throw new Error("Invalid OTP");
+  }
+}
+async resetPassword(
+  email: string,
+  otp: string,
+  newPassword: string
+): Promise<void> {
+  const verification =
+    await this.emailVerificationRepository.findForgotPasswordVerification(email);
+
+  if (!verification) {
+    throw new NotFoundError("OTP verification not found or expired");
+  }
+
+  const isOtpValid = await bcrypt.compare(otp, verification.otpHash);
+
+  if (!isOtpValid) {
+    throw new UnauthorizedError("Invalid OTP");
+  }
+
+  const passwordError = validatePassword(newPassword);
+  if (passwordError) {
+    throw new BadRequestError(passwordError);
+  }
+
+  const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+  await this.userRepository.updatePassword(email, hashedPassword);
+
+  await this.emailVerificationRepository.deleteForgotPasswordVerification(email);
+}
+
+  
 }

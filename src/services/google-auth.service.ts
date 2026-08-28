@@ -55,13 +55,13 @@ export class GoogleAuthService implements IGoogleAuthService {
       googleId: googleUser.googleId,
       role,
       status: "active",
-      location: {
-        country: "",
-        state: "",
-      },
+      // location: {
+      //   country: "",
+      //   state: "",
+      // },
       isVerified: true,
         isBlocked: false,        
-      profilePicture: googleUser.profilePicture || "",
+     // profilePicture: googleUser.profilePicture || "",
     });
   }
 

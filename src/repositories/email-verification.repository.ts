@@ -51,6 +51,55 @@ async updateOtp(
   );
 }
 
+// forgot - password
+async deleteForgotPasswordVerification(
+    email: string
+  ): Promise<void> {
+    await EmailVerification.findOneAndDelete({
+      email,
+      purpose: "forgot-password",
+    });
+  }
+
+  async createForgotPasswordVerification(data: {
+    email: string;
+    otpHash: string;
+    expiresAt: Date;
+    attempts: number;
+  }): Promise<void> {
+    await EmailVerification.create({
+      ...data,
+      purpose: "forgot-password",
+    });
+  }
+
+  async findForgotPasswordVerification(
+    email: string
+  ): Promise<any> {
+    return EmailVerification.findOne({
+      email,
+      purpose: "forgot-password",
+    });
+  }
+
+  async updateForgotPasswordOtp(
+    email: string,
+    otpHash: string,
+    expiresAt: Date
+  ): Promise<void> {
+    await EmailVerification.findOneAndUpdate(
+      {
+        email,
+        purpose: "forgot-password",
+      },
+      {
+        otpHash,
+        expiresAt,
+        attempts: 0,
+      }
+    );
+  }
+
 async deleteById(id: string): Promise<void> {
   await EmailVerification.deleteOne({
     _id: id,
