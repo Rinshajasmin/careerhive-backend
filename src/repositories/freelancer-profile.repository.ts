@@ -44,4 +44,10 @@ export class FreelancerProfileRepository implements IFreelancerProfileRepository
 
     return profile;
   }
+
+  async findAllPublic(): Promise<FreelancerProfileDocument[]> {
+  return FreelancerProfile.find()
+    .populate("userId", "userName profilePicture status")
+    .sort({ createdAt: -1 });
+}
 }

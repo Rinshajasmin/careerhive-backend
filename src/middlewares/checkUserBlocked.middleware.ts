@@ -28,6 +28,7 @@ export const checkUserBlocked = async (
     // User is not blocked
     next();
   } catch (error) {
+    console.error(error)
     return res.status(500).json({
       message: "Failed to verify account status",
     });

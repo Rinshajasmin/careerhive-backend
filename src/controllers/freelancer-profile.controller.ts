@@ -37,4 +37,13 @@ export class FreelancerProfileController {
       next(error);
     }
   };
+
+  getAllProfiles = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const profiles = await this.freelancerProfileService.getAllPublicProfiles();
+    return sendSuccess(res, 200, "Freelancer profiles fetched successfully", profiles);
+  } catch (error) {
+    next(error);
+  }
+};
 }

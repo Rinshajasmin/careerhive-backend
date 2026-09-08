@@ -1,6 +1,7 @@
-import { EmailVerification } from "../models/emailVerification.model";
+//import { EmailVerification } from "../models/emailVerification.model";
 import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
 import { IRegisterUser } from "../interfaces/register.interface";
+import { EmailVerification, EmailVerificationDocument } from "../models/emailVerification.model";
 
 export class EmailVerificationRepository
   implements IEmailVerificationRepository
@@ -26,7 +27,7 @@ export class EmailVerificationRepository
       purpose: "signup",
     });
   }
-  async findSignupVerification(email: string) {
+  async findSignupVerification(email: string): Promise<EmailVerificationDocument | null> {
   return EmailVerification.findOne({
     email,
     purpose: "signup",
@@ -75,7 +76,7 @@ async deleteForgotPasswordVerification(
 
   async findForgotPasswordVerification(
     email: string
-  ): Promise<any> {
+  ): Promise<EmailVerificationDocument | null> {
     return EmailVerification.findOne({
       email,
       purpose: "forgot-password",

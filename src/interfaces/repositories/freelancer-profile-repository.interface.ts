@@ -12,4 +12,6 @@ export interface IFreelancerProfileRepository {
   ): Promise<FreelancerProfileDocument>;
 
   incrementTotalJobs(userId: string): Promise<FreelancerProfileDocument>;
+
+  findAllPublic(): Promise<FreelancerProfileDocument[]>;
 }

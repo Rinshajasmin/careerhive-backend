@@ -1,5 +1,7 @@
 import { Schema, model } from "mongoose";
 import { UserRole } from "../interfaces/user.interface";
+import { HydratedDocument } from "mongoose";
+export type EmailVerificationDocument = HydratedDocument<IEmailVerification>;
 
 export type VerificationPurpose =
   | "signup"

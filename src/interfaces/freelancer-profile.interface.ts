@@ -11,8 +11,8 @@ export type AvailabilityStatus = "full-time" | "part-time" | "not-available";
 export type ExperienceLevel = "entry" | "intermediate" | "expert";
 
 export interface ILocation {
-  country: string;
-  state: string;
+  country?: string;
+  state?: string;
 }
 
 export interface IFreelancerProfile {
@@ -21,7 +21,7 @@ export interface IFreelancerProfile {
   profilePic?: string;
   coverPic?: string;
   skills: string[];
-  location:ILocation[];
+  location?:ILocation[];
   hourlyRate?: number;
   availability?: AvailabilityStatus;
   experienceLevel?: ExperienceLevel;

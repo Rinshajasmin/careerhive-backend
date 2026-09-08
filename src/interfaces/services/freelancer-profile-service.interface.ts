@@ -13,4 +13,6 @@ export interface IFreelancerProfileService {
     userId: string,
     profileData: Partial<Omit<IFreelancerProfile, "userId" | "totalJobs">>
   ): Promise<FreelancerProfileDocument>;
+
+  getAllPublicProfiles(): Promise<FreelancerProfileDocument[]>;
 }

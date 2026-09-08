@@ -18,7 +18,7 @@ export class AdminController {
         httpOnly: true,
         secure: false,
         sameSite: "lax",
-        maxAge: 7 * 24 * 60 * 60 * 1000,
+        maxAge: 24 * 60 * 60 * 1000,
       });
 
      return sendSuccess( res, 200, "Admin login successful", { admin: result.admin, } );

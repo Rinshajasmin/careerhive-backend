@@ -8,7 +8,7 @@ export const generateToken = (userID: string, role: string): string => {
     },
     process.env.JWT_SECRET as string,
     {
-      expiresIn: "7d",
+      expiresIn: "1d",
     },
   );
 };

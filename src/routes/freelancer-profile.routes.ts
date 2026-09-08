@@ -6,28 +6,10 @@ import { checkUserBlocked } from "../middlewares/checkUserBlocked.middleware";
 
 const router = Router();
 
-router.post(
-  "/",
-  authenticate,
-  checkUserBlocked,
-  requireFreelancer,
-  freelancerProfileController.createProfile
-);
+router.get("/all", freelancerProfileController.getAllProfiles);
 
-router.get(
-  "/",
-  authenticate,
-  checkUserBlocked,
-  requireFreelancer,
-  freelancerProfileController.getProfile
-);
-
-router.put(
-  "/",
-  authenticate,
-  checkUserBlocked,
-  requireFreelancer,
-  freelancerProfileController.updateProfile
-);
+router.post("/",authenticate, checkUserBlocked,requireFreelancer,freelancerProfileController.createProfile);
+router.get("/",authenticate,checkUserBlocked, requireFreelancer,freelancerProfileController.getProfile);
+router.put("/",authenticate,checkUserBlocked,requireFreelancer,freelancerProfileController.updateProfile);
 
 export default router;

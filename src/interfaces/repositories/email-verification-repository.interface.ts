@@ -1,4 +1,6 @@
 import { IRegisterUser } from "../register.interface";
+import { EmailVerificationDocument } from "../../models/emailVerification.model";
+
 
 export interface IEmailVerificationRepository {
   deleteSignupVerification(email: string): Promise<void>;
@@ -13,7 +15,7 @@ export interface IEmailVerificationRepository {
     attempts: number;
   }): Promise<void>;
 
-  findSignupVerification(email: string): Promise<any>;
+  findSignupVerification(email: string): Promise<EmailVerificationDocument | null>;
 
 updateOtp(
   email: string,
@@ -37,7 +39,7 @@ deleteForgotPasswordVerification(
 
   findForgotPasswordVerification(
     email: string
-  ): Promise<any>;
+  ): Promise<EmailVerificationDocument | null>;
 
   updateForgotPasswordOtp(
     email: string,
