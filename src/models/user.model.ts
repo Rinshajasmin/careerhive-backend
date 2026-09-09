@@ -1,5 +1,7 @@
 import { Schema, model, HydratedDocument } from "mongoose";
 import { IUser } from "../interfaces/user.interface";
+import { UserRoles } from "../enums/user-role.enum";
+import { UserStatuses } from "../enums/user-status.enum";
 
 // A MongoDB document managed by Mongoose. It includes all IUser fields plus database-specific fields (_id, timestamps, Mongoose methods, etc.).
 export type UserDocument = HydratedDocument<IUser>;
@@ -33,14 +35,14 @@ const userSchema = new Schema<IUser>(
 
     role: {
       type: String,
-      enum: ["freelancer", "recruiter"],
-      default: "freelancer",
+      enum: [UserRoles.FREELANCER, UserRoles.RECRUITER],
+      default: UserRoles.FREELANCER,
     },
 
     status: {
       type: String,
-      enum: ["active", "suspended", "deleted","pending"],
-      default: "active",
+      enum: Object.values(UserStatuses),
+      default: UserStatuses.ACTIVE,
     },
 
     // location: {

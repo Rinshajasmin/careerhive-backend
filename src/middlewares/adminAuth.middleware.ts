@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { jwtPayload } from "../interfaces/jwt.interface";
+import { UserRoles } from "../enums/user-role.enum";
 
 export const adminAuthenticate = (
   req: Request,
@@ -21,7 +22,7 @@ export const adminAuthenticate = (
       process.env.JWT_SECRET as string,
     ) as jwtPayload;
 
-    if (decoded.role !== "admin") {
+    if (decoded.role !== UserRoles.ADMIN) {
       return res.status(403).json({
         message: "Admin access denied",
       });

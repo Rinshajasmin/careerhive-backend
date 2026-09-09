@@ -10,6 +10,9 @@ import { NotFoundError } from "../errors/Notfound.error";
 import { UnauthorizedError } from "../errors/Unauthorized.error";
 import { BadRequestError } from "../errors/Badrequest.error";
 import { validatePassword } from "../utils/validations";
+import { UserRoles } from "../enums/user-role.enum";
+import { UserStatuses } from "../enums/user-status.enum";
+
 
 
 export class OtpService implements IOtpService {
@@ -25,7 +28,7 @@ export class OtpService implements IOtpService {
   await this.emailVerificationRepository.findSignupVerification(email);
 
     if (!verification) {
-      throw new Error("Signup request not found");
+      throw new NotFoundError("Signup request not found");
     }
 
     const otp = generateOtp();
@@ -48,7 +51,7 @@ export class OtpService implements IOtpService {
   );
 
     if (!verification) {
-      throw new Error("Invalid OTP");
+      throw new UnauthorizedError("Invalid OTP");
     }
 
     if (verification.expiresAt < new Date()) {
@@ -56,7 +59,7 @@ export class OtpService implements IOtpService {
   verification._id.toString()
 );
 
-      throw new Error("OTP has expired");
+      throw new UnauthorizedError("OTP has expired");
     }
 
     const isOtpValid = await bcrypt.compare(
@@ -65,7 +68,7 @@ export class OtpService implements IOtpService {
     );
 
     if (!isOtpValid) {
-      throw new Error("Invalid OTP");
+      throw new UnauthorizedError("Invalid OTP");
     }
 
     await this.userRepository.create({
@@ -74,9 +77,9 @@ export class OtpService implements IOtpService {
       password: verification.password!,
       role: verification.role!,
       status:
-      verification.role === "recruiter"
-    ? "pending"
-    : "active",
+      verification.role === UserRoles.RECRUITER
+    ? UserStatuses.PENDING
+    : UserStatuses.ACTIVE,
       // location: {
       //   country: "",
       //   state: "",
@@ -96,7 +99,7 @@ export class OtpService implements IOtpService {
   const user = await this.userRepository.findByEmail(email);
 
   if (!user) {
-    throw new Error("No account found with this email");
+    throw new NotFoundError("No account found with this email");
   }
 
   // Remove any previous forgot-password OTP
@@ -136,7 +139,7 @@ async verifyForgotPasswordOtp(
       .findForgotPasswordVerification(otpData.email);
 
   if (!verification) {
-    throw new Error("Invalid OTP");
+    throw new UnauthorizedError("Invalid OTP");
   }
 
   // Check OTP expiration
@@ -145,7 +148,7 @@ async verifyForgotPasswordOtp(
       verification._id.toString()
     );
 
-    throw new Error("OTP has expired");
+    throw new UnauthorizedError("OTP has expired");
   }
 
   // Compare entered OTP with hashed OTP
@@ -155,7 +158,7 @@ async verifyForgotPasswordOtp(
   );
 
   if (!isOtpValid) {
-    throw new Error("Invalid OTP");
+    throw new UnauthorizedError("Invalid OTP");
   }
 }
 async resetPassword(

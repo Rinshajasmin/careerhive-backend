@@ -4,6 +4,8 @@ import { generateToken } from "../utils/jwt";
 import { UserRole } from "../interfaces/user.interface";
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
 import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
+import { UserStatuses } from "../enums/user-status.enum";
+
 
 
 
@@ -54,7 +56,7 @@ export class GoogleAuthService implements IGoogleAuthService {
       email: googleUser.email,
       googleId: googleUser.googleId,
       role,
-      status: "active",
+      status: UserStatuses.ACTIVE,
       // location: {
       //   country: "",
       //   state: "",

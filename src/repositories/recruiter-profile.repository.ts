@@ -5,6 +5,8 @@ import {
 import { IRecruiterProfile } from "../interfaces/recruiter-profile.interface";
 import { IRecruiterProfileRepository } from "../interfaces/repositories/recruiter-profile-repository.interface";
 
+import { NotFoundError } from "../errors/Notfound.error";
+
 export class RecruiterProfileRepository implements IRecruiterProfileRepository {
   async findByUserId(userId: string): Promise<RecruiterProfileDocument | null> {
     return RecruiterProfile.findOne({ userId });
@@ -25,7 +27,7 @@ export class RecruiterProfileRepository implements IRecruiterProfileRepository {
     );
 
     if (!profile) {
-      throw new Error("Recruiter profile not found");
+      throw new NotFoundError("Recruiter profile not found");
     }
 
     return profile;
@@ -39,7 +41,7 @@ export class RecruiterProfileRepository implements IRecruiterProfileRepository {
     );
 
     if (!profile) {
-      throw new Error("Recruiter profile not found");
+      throw new NotFoundError("Recruiter profile not found");
     }
 
     return profile;

@@ -2,6 +2,8 @@ import { User, UserDocument } from "../models/user.model";
 import { IUser, UserStatus } from "../interfaces/user.interface";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
 import { NotFoundError } from "../errors/Notfound.error";
+import { UserRoles } from "../enums/user-role.enum";
+import { UserStatuses } from "../enums/user-status.enum";
 
 export class UserRepository implements IUserRepository {
   async findByEmail(email: string): Promise<UserDocument | null> {
@@ -22,7 +24,7 @@ async linkGoogleAccount(
   );
 
   if (!user) {
-    throw new Error("User not found");
+    throw new NotFoundError("User not found");
   }
 
   return user;
@@ -34,20 +36,20 @@ async linkGoogleAccount(
 
   async findPendingRecruiters(): Promise<UserDocument[]> {
   return User.find({
-    role: "recruiter",
-    status: "pending",
+    role: UserRoles.RECRUITER,
+    status: UserStatuses.PENDING,
   });
   
 }
 async findRecruiters(): Promise<UserDocument[]> {
   return User.find({
-    role: "recruiter",
+    role: UserRoles.RECRUITER ,
   });
 }
 
 async findFreelancers(): Promise<UserDocument[]> {
   return User.find({
-    role: "freelancer",
+    role: UserRoles.FREELANCER,
   });
 }
 async updateStatus(
@@ -61,7 +63,7 @@ async updateStatus(
   );
 
   if (!user) {
-    throw new Error("User not found");
+    throw new NotFoundError("User not found");
   }
 
   return user;
@@ -78,7 +80,7 @@ async updateBlockStatus(
   );
 
   if (!user) {
-    throw new Error("User not found");
+    throw new NotFoundError("User not found");
   }
 
   return user;

@@ -9,10 +9,12 @@ import {
 } from "../interfaces/admin-login.interface";
 import { UserStatus } from "../interfaces/user.interface";
 import { UserDocument } from "../models/user.model";
+import { UserRoles } from "../enums/user-role.enum";
 
 import { generateToken } from "../utils/jwt";
 import { UnauthorizedError } from "../errors/Unauthorized.error";
-import { NotFoundError } from "../errors/notfound.error";
+import { NotFoundError } from "../errors/Notfound.error";
+
 import { BadRequestError } from "../errors/Badrequest.error";
 
 export class AdminService implements IAdminService {
@@ -37,7 +39,7 @@ export class AdminService implements IAdminService {
       throw new UnauthorizedError("Invalid email or password");
     }
 
-    const token = generateToken(admin._id.toString(), "admin");
+    const token = generateToken(admin._id.toString(), UserRoles.ADMIN);
 
     return {
       token,
@@ -74,7 +76,7 @@ export class AdminService implements IAdminService {
       throw new NotFoundError("User not found");
     }
 
-    if (user.role !== "freelancer") {
+    if (user.role !== UserRoles.FREELANCER) {
       throw new BadRequestError("This user is not a freelancer");
     }
 

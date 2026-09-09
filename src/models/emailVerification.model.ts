@@ -2,6 +2,7 @@ import { Schema, model } from "mongoose";
 import { UserRole } from "../interfaces/user.interface";
 import { HydratedDocument } from "mongoose";
 export type EmailVerificationDocument = HydratedDocument<IEmailVerification>;
+import { UserRoles } from "../enums/user-role.enum";
 
 export type VerificationPurpose =
   | "signup"
@@ -39,7 +40,7 @@ const emailVerificationSchema = new Schema<IEmailVerification>(
 
     role: {
       type: String,
-      enum: ["freelancer", "recruiter", "admin"],
+      enum: [UserRoles.FREELANCER,UserRoles.RECRUITER],
     },
 
     otpHash: {

@@ -1,5 +1,8 @@
 import crypto from "crypto";
 import { UserRole } from "../interfaces/user.interface";
+import { UserRoles } from "../enums/user-role.enum";
+
+import { BadRequestError } from "../errors/Badrequest.error";
 
 const OAUTH_STATE_SECRET = process.env.OAUTH_STATE_SECRET!;
 
@@ -17,7 +20,7 @@ export function generateOAuthState(
   const nonce = crypto.randomBytes(16).toString("hex");
 
   if (purpose === "signup" && !role) {
-    throw new Error("Role is required for signup");
+    throw new BadRequestError("Role is required for signup");
   }
 
   const data = role
@@ -38,7 +41,7 @@ export function verifyOAuthState(
   const parts = state.split(".");
 
   if (parts.length !== 3 && parts.length !== 4) {
-    throw new Error("Invalid OAuth state");
+    throw new BadRequestError("Invalid OAuth state");
   }
 
   let purpose: OAuthPurpose;
@@ -54,7 +57,7 @@ export function verifyOAuthState(
     const rawSignature = parts[2];
 
     if (rawPurpose !== "login") {
-      throw new Error("Invalid OAuth purpose");
+      throw new BadRequestError("Invalid OAuth purpose");
     }
 
     purpose = "login";
@@ -70,14 +73,14 @@ export function verifyOAuthState(
     const rawSignature = parts[3];
 
     if (rawPurpose !== "signup") {
-      throw new Error("Invalid OAuth purpose");
+      throw new BadRequestError("Invalid OAuth purpose");
     }
 
     if (
-      rawRole !== "freelancer" &&
-      rawRole !== "recruiter"
+      rawRole !== UserRoles.FREELANCER &&
+      rawRole !== UserRoles.RECRUITER
     ) {
-      throw new Error("Invalid user role");
+      throw new BadRequestError("Invalid user role");
     }
 
     purpose = "signup";
@@ -99,7 +102,7 @@ export function verifyOAuthState(
       Buffer.from(expectedSignature)
     )
   ) {
-    throw new Error("Invalid OAuth state");
+    throw new BadRequestError("Invalid OAuth state");
   }
 
   return {

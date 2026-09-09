@@ -5,6 +5,8 @@ import {
 import { IFreelancerProfile } from "../interfaces/freelancer-profile.interface";
 import { IFreelancerProfileRepository } from "../interfaces/repositories/freelancer-profile-repository.interface";
 
+import { NotFoundError } from "../errors/Notfound.error";
+
 export class FreelancerProfileRepository implements IFreelancerProfileRepository {
   async findByUserId(userId: string): Promise<FreelancerProfileDocument | null> {
     return FreelancerProfile.findOne({ userId });
@@ -25,7 +27,7 @@ export class FreelancerProfileRepository implements IFreelancerProfileRepository
     );
 
     if (!profile) {
-      throw new Error("Freelancer profile not found");
+      throw new NotFoundError("Freelancer profile not found");
     }
 
     return profile;
@@ -39,7 +41,7 @@ export class FreelancerProfileRepository implements IFreelancerProfileRepository
     );
 
     if (!profile) {
-      throw new Error("Freelancer profile not found");
+      throw new NotFoundError("Freelancer profile not found");
     }
 
     return profile;

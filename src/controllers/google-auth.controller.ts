@@ -3,6 +3,7 @@ import { UserRole } from "../interfaces/user.interface";
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
 import { generateOAuthState, verifyOAuthState } from "../utils/oauth-state";
 import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
+import { UserRoles } from "../enums/user-role.enum";
 
 
 
@@ -15,7 +16,7 @@ export class GoogleAuthController {
     let state: string;
 
     // Google signup
-    if (role === "freelancer" || role === "recruiter") {
+    if (role === UserRoles.FREELANCER || role === UserRoles.RECRUITER) {
       state = generateOAuthState("signup", role as UserRole);
     }
 

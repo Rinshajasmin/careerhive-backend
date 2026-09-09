@@ -1,5 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import { UserRepository } from "../repositories/user.repository";
+import { UserRoles } from "../enums/user-role.enum";
+import { UserStatuses } from "../enums/user-status.enum";
+
 
 const userRepository = new UserRepository();
 
@@ -10,7 +13,7 @@ export const requireApprovedRecruiter = async (
 ) => {
   try {
     // Make sure the authenticated user is a recruiter
-    if (req.user.role !== "recruiter") {
+    if (req.user.role !== UserRoles.RECRUITER) {
       return res.status(403).json({
         message: "Access denied. Recruiters only.",
       });
@@ -28,10 +31,10 @@ export const requireApprovedRecruiter = async (
     }
 
     // Only approved recruiters can continue
-    if (user.status !== "active") {
+    if (user.status !== UserStatuses.ACTIVE) {
       return res.status(403).json({
         message:
-          user.status === "pending"
+          user.status === UserStatuses.PENDING
             ? "Your recruiter account is pending admin approval"
             : "Your recruiter account is not active",
       });

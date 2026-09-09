@@ -1,3 +1,4 @@
+import { UserRoles } from "../enums/user-role.enum";
 export const validateName = (name: string): string | null => {
   const trimmedName = name.trim();
 
@@ -50,7 +51,7 @@ export const validateRole = (
     return "Role is required.";
   }
 
-  if (role !== "freelancer" && role !== "recruiter") {
+  if (role !== UserRoles.FREELANCER && role !== UserRoles.RECRUITER) {
     return "Invalid role.";
   }
 

@@ -6,6 +6,8 @@ import { validateHourlyRate, validateSkills } from "../utils/profile-validations
 import { BadRequestError } from "../errors/Badrequest.error";
 import { ConflictError } from "../errors/Conflict.error";
 import { NotFoundError } from "../errors/Notfound.error";
+import { UserStatuses } from "../enums/user-status.enum";
+
 
 export class FreelancerProfileService implements IFreelancerProfileService {
   constructor(private freelancerProfileRepository: IFreelancerProfileRepository) {}
@@ -75,6 +77,6 @@ async getAllPublicProfiles(): Promise<FreelancerProfileDocument[]> {
   const profiles = await this.freelancerProfileRepository.findAllPublic();
 
   // only show freelancers whose account is active (not blocked/suspended)
-  return profiles.filter((profile: any) => profile.userId?.status === "active");
+  return profiles.filter((profile: any) => profile.userId?.status === UserStatuses.ACTIVE);
 }
 }

@@ -1,6 +1,8 @@
 import { OAuth2Client } from "google-auth-library";
 import { IGoogleAuthProvider } from "../interfaces/google-auth-provider.interface";
 import { IGoogleUser } from "../interfaces/google.user.interface"
+import { UnauthorizedError } from "../errors/Unauthorized.error";
+
 export class GoogleAuthProvider implements IGoogleAuthProvider {
   private client: OAuth2Client;
 
@@ -25,7 +27,7 @@ export class GoogleAuthProvider implements IGoogleAuthProvider {
     const { tokens } = await this.client.getToken(code);
 
     if (!tokens.id_token) {
-      throw new Error("Google authentication failed");
+      throw new UnauthorizedError("Google authentication failed");
     }
 
     const ticket = await this.client.verifyIdToken({
@@ -36,7 +38,7 @@ export class GoogleAuthProvider implements IGoogleAuthProvider {
     const payload = ticket.getPayload();
 
     if (!payload || !payload.sub || !payload.email) {
-      throw new Error("Invalid Google user information");
+      throw new UnauthorizedError("Invalid Google user information");
     }
 
     return {

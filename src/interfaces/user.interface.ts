@@ -1,6 +1,9 @@
-export type UserRole = "freelancer" | "recruiter" | "admin";
+import { UserRoles } from "../enums/user-role.enum";
+import { UserStatuses } from "../enums/user-status.enum";
 
-export type UserStatus = "active" | "suspended" | "deleted"|"pending";
+export type UserRole = UserRoles;
+
+export type UserStatus = UserStatuses
 
 // export interface ILocation {
 //   country: string;
