@@ -1,8 +1,9 @@
 import { Response } from "express";
+import { HttpStatus } from "../enums/http-status.enum";
 
 export const sendSuccess = <T>(
   res: Response,
-  statusCode: number,
+  statusCode: HttpStatus,
   message: string,
   data?: T
 ) => {
@@ -15,7 +16,7 @@ export const sendSuccess = <T>(
 
 export const sendError = (
   res: Response,
-  statusCode: number,
+  statusCode: HttpStatus,
   message: string,
   code?: string
 ) => {

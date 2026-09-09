@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { IAdminService } from "../interfaces/services/admin-service.interface";
 import { UserStatus } from "../interfaces/user.interface";
 import { sendSuccess } from "../utils/apiResponse";
+import { HttpStatus } from "../enums/http-status.enum";
 
 export class AdminController {
   constructor(
@@ -21,7 +22,7 @@ export class AdminController {
         maxAge: 24 * 60 * 60 * 1000,
       });
 
-     return sendSuccess( res, 200, "Admin login successful", { admin: result.admin, } );
+     return sendSuccess( res, HttpStatus.OK, "Admin login successful", { admin: result.admin, } );
     } catch (error) {
       next(error);
     }
@@ -30,7 +31,7 @@ export class AdminController {
   // endpoint responsible for checking the current admin session.
   getCurrentAdmin = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      return sendSuccess( res, 200, "Admin authenticated", req.user );
+      return sendSuccess( res, HttpStatus.OK, "Admin authenticated", req.user );
     } catch (error) {
       next(error);
     }
@@ -44,7 +45,7 @@ export class AdminController {
         secure: false,
       });
 
-     return sendSuccess( res, 200, "Admin logged out successfully" );
+     return sendSuccess( res, HttpStatus.OK, "Admin logged out successfully" );
     } catch (error) {
       next(error);
     }
@@ -54,7 +55,7 @@ export class AdminController {
     try {
       const recruiters = await this.adminService.getPendingRecruiters();
 
-      return sendSuccess( res, 200, "Pending recruiters fetched successfully", recruiters );
+      return sendSuccess( res, HttpStatus.OK, "Pending recruiters fetched successfully", recruiters );
     } catch (error) {
       next(error);
     }
@@ -64,7 +65,7 @@ export class AdminController {
     try {
       const recruiters = await this.adminService.getRecruiters();
 
-      return sendSuccess( res, 200, "Recruiters fetched successfully", recruiters );
+      return sendSuccess( res, HttpStatus.OK, "Recruiters fetched successfully", recruiters );
     } catch (error) {
       next(error);
     }
@@ -74,7 +75,7 @@ export class AdminController {
     try {
       const freelancers = await this.adminService.getFreelancers();
 
-      return sendSuccess( res, 200, "Freelancers fetched successfully", freelancers );
+      return sendSuccess( res, HttpStatus.OK, "Freelancers fetched successfully", freelancers );
     } catch (error) {
       next(error);
     }
@@ -90,7 +91,7 @@ export class AdminController {
         status as UserStatus
       );
 
-      return sendSuccess( res, 200, "Recruiter status updated successfully", recruiter );
+      return sendSuccess( res, HttpStatus.OK, "Recruiter status updated successfully", recruiter );
     } catch (error) {
       next(error);
     }
@@ -106,7 +107,7 @@ export class AdminController {
         isBlocked
       );
 
-     return sendSuccess( res, 200,
+     return sendSuccess( res, HttpStatus.OK,
        isBlocked ? "Freelancer blocked successfully" : "Freelancer unblocked successfully",
         freelancer );
     } catch (error) {

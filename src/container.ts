@@ -8,6 +8,7 @@ import { GoogleAuthService } from "./services/google-auth.service";
 import { GoogleAuthController } from "./controllers/google-auth.controller";
 import { GoogleAuthProvider } from "./providers/google-auth.provider";
 import { EmailVerificationRepository } from "./repositories/email-verification.repository";
+import { RefreshTokenRepository } from "./repositories/refresh-token.repository";
 
 import { AdminRepository } from "./repositories/admin.repository";
 import { AdminService } from "./services/admin.service";
@@ -28,10 +29,14 @@ const userRepository = new UserRepository();
 const emailVerificationRepository =
   new EmailVerificationRepository();
 
+const refreshTokenRepository = new RefreshTokenRepository();
+
 const authService = new AuthService(
   userRepository,
   emailVerificationRepository,
-  emailService
+  emailService,
+    refreshTokenRepository
+
 );
 const otpService = new OtpService(
   userRepository,

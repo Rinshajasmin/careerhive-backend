@@ -2,6 +2,8 @@ import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { jwtPayload } from "../interfaces/jwt.interface";
 import { UserRoles } from "../enums/user-role.enum";
+import { HttpStatus } from "../enums/http-status.enum";
+
 
 export const adminAuthenticate = (
   req: Request,
@@ -11,7 +13,7 @@ export const adminAuthenticate = (
   const token = req.cookies.adminToken;
 
   if (!token) {
-    return res.status(401).json({
+    return res.status(HttpStatus.UNAUTHORIZED).json({
       message: "Unauthorized",
     });
   }
@@ -23,7 +25,7 @@ export const adminAuthenticate = (
     ) as jwtPayload;
 
     if (decoded.role !== UserRoles.ADMIN) {
-      return res.status(403).json({
+      return res.status(HttpStatus.FORBIDDEN).json({
         message: "Admin access denied",
       });
     }
@@ -33,7 +35,7 @@ export const adminAuthenticate = (
     next();
   } catch (error) {
     console.error(error)
-    return res.status(401).json({
+    return res.status(HttpStatus.UNAUTHORIZED).json({
       message: "Invalid or expired token",
     });
   }

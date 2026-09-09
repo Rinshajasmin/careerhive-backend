@@ -1,4 +1,4 @@
-import { UserRole } from "./user.interface";
+//import { UserRole } from "./user.interface";
 import { UserRoles } from "../enums/user-role.enum";
 
 export interface IRegisterUser {

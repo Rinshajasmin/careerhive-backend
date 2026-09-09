@@ -1,7 +1,7 @@
 import {authController,googleAuthController }from "../container";
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middlewares";
-import { requireApprovedRecruiter } from "../middlewares/recruiterApproval.middleware";
+//import { requireApprovedRecruiter } from "../middlewares/recruiterApproval.middleware";
 import { checkUserBlocked } from "../middlewares/checkUserBlocked.middleware";
 import { validateRegister } from "../middlewares/validations/auth.validation";
 
@@ -19,7 +19,7 @@ router.post("/logout", authController.logout);
 router.get("/google", googleAuthController.startGoogleAuth);
 router.get("/google/callback",googleAuthController.googleCallback);
 
-
+router.post('/refresh',authController.refresh)
 // router.get(
 //   "/test-access",
 //   authenticate,

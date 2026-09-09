@@ -4,6 +4,7 @@ import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.e
 import { generateOAuthState, verifyOAuthState } from "../utils/oauth-state";
 import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
 import { UserRoles } from "../enums/user-role.enum";
+import { HttpStatus } from "../enums/http-status.enum";
 
 
 
@@ -27,7 +28,7 @@ export class GoogleAuthController {
 
     // Invalid role
     else {
-      return res.status(400).json({
+      return res.status(HttpStatus.BAD_REQUEST).json({
         message: "Invalid user role",
       });
     }
@@ -42,13 +43,13 @@ export class GoogleAuthController {
       const { code, state } = req.query;
 
       if (typeof code !== "string") {
-        return res.status(400).json({
+        return res.status(HttpStatus.BAD_REQUEST).json({
           message: "Google authorization code is missing",
         });
       }
 
       if (typeof state !== "string") {
-        return res.status(400).json({
+        return res.status(HttpStatus.BAD_REQUEST).json({
           message: "OAuth state is missing",
         });
       }
@@ -59,7 +60,7 @@ export class GoogleAuthController {
       // Signup requires a role
       if (purpose === "signup") {
         if (!role) {
-          return res.status(400).json({
+          return res.status(HttpStatus.BAD_REQUEST).json({
             message: "User role is missing",
           });
         }

@@ -3,9 +3,10 @@ import { IRegisterUser } from "../interfaces/register.interface";
 import { generateOtp } from "../utils/otp";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
 import { ILoginUser, LoginResponse } from "../interfaces/login.interface";
-import { UserDocument } from "../models/user.model";
-import { generateToken } from "../utils/jwt";
+import { User, UserDocument } from "../models/user.model";
 // import {emailService} from "./email.service";
+import { generateAccessToken, generateRefreshTokenValue, hashToken } from "../utils/jwt";
+import { IRefreshTokenRepository } from "../interfaces/repositories/refresh-token-repository.interface";
 import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
 import { IEmailService } from "../interfaces/services/email-service.interface";
 import { ConflictError } from "../errors/Conflict.error";
@@ -18,7 +19,8 @@ export class AuthService {
   constructor(
     private userRepository: IUserRepository,
     private emailVerificationRepository: IEmailVerificationRepository,
-    private emailService: IEmailService
+    private emailService: IEmailService,
+    private refreshTokenRepository: IRefreshTokenRepository
 
   ) {}
 
@@ -88,15 +90,25 @@ async login(
     );
   }
 
-  const token = generateToken(
-    user._id.toString(),
-    user.role
-  );
+ const accessToken = generateAccessToken(
+  user._id.toString(),
+  user.role
+);
 
-  return {
-    token,
-    user,
-  };
+const refreshTokenValue = generateRefreshTokenValue();
+const refreshTokenHash = hashToken(refreshTokenValue);
+
+await this.refreshTokenRepository.create({
+  userId: user._id.toString(),
+  tokenHash: refreshTokenHash,
+  expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+});
+
+return {
+  accessToken,
+  refreshToken: refreshTokenValue, // raw value goes to the client, only the hash is stored
+  user,
+};
 }
   async getProfile(userId: string): Promise<UserDocument> {
   const user = await this.userRepository.findById(userId);
@@ -106,5 +118,28 @@ async login(
   }
 
   return user;
+}
+
+async logout(refreshTokenValue: string): Promise<void> {
+  const tokenHash = hashToken(refreshTokenValue);
+  await this.refreshTokenRepository.deleteByTokenHash(tokenHash);
+}
+
+async refreshAccessToken(refreshTokenValue:string):Promise<string>{
+   const tokenHash = hashToken(refreshTokenValue);
+   const storedToken = await this.refreshTokenRepository.findByTokenHash(tokenHash);
+
+   if(!storedToken){
+    throw new UnauthorizedError("invalid or expired refresh token")
+
+   }
+
+   const user = await this.userRepository.findById(storedToken.userId.toString())
+
+   if(!user){
+    throw new NotFoundError("user not found ")
+   }
+
+   return generateAccessToken(user._id.toString(),user.role)
 }
 }

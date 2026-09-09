@@ -5,6 +5,7 @@ import {
   validatePassword,
   validateRole,
 } from "../../utils/validations";
+import { HttpStatus } from "../../enums/http-status.enum";
 
 export const validateRegister = (
   req: Request,
@@ -15,22 +16,22 @@ export const validateRegister = (
 
   const nameError = validateName(userName);
   if (nameError) {
-    return res.status(400).json({ message: nameError });
+    return res.status(HttpStatus.BAD_REQUEST).json({ message: nameError });
   }
 
   const emailError = validateEmail(email);
   if (emailError) {
-    return res.status(400).json({ message: emailError });
+    return res.status(HttpStatus.BAD_REQUEST).json({ message: emailError });
   }
 
   const passwordError = validatePassword(password);
   if (passwordError) {
-    return res.status(400).json({ message: passwordError });
+    return res.status(HttpStatus.BAD_REQUEST).json({ message: passwordError });
   }
 
   const roleError = validateRole(role);
   if (roleError) {
-    return res.status(400).json({ message: roleError });
+    return res.status(HttpStatus.BAD_REQUEST).json({ message: roleError });
   }
 
   next();

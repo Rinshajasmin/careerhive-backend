@@ -1,6 +1,6 @@
 import { IGoogleAuthProvider } from "../interfaces/google-auth-provider.interface";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
-import { generateToken } from "../utils/jwt";
+import { generateAccessToken } from "../utils/jwt";
 import { UserRole } from "../interfaces/user.interface";
 import { GoogleAccountNotFoundError } from "../errors/google-account-not-found.error";
 import { IGoogleAuthService } from "../interfaces/services/google-auth-service.interface";
@@ -68,7 +68,7 @@ export class GoogleAuthService implements IGoogleAuthService {
   }
 
   // 4. Generate CareerHive JWT
-  const token = generateToken(
+  const token = generateAccessToken(
     user._id.toString(),
     user.role
   );

@@ -76,7 +76,9 @@ export class FreelancerProfileService implements IFreelancerProfileService {
 async getAllPublicProfiles(): Promise<FreelancerProfileDocument[]> {
   const profiles = await this.freelancerProfileRepository.findAllPublic();
 
-  // only show freelancers whose account is active (not blocked/suspended)
-  return profiles.filter((profile: any) => profile.userId?.status === UserStatuses.ACTIVE);
+  return profiles.filter((profile) => {
+    const populatedUser = profile.userId as unknown as { status?: string } | null;
+    return populatedUser?.status === UserStatuses.ACTIVE;
+  });
 }
 }

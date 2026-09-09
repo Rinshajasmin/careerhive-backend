@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { jwtPayload } from "../interfaces/jwt.interface";
+import { HttpStatus } from "../enums/http-status.enum";
+
 
 export const authenticate = (
   req: Request,
@@ -10,7 +12,7 @@ export const authenticate = (
   const token = req.cookies.token;
 
   if (!token) {
-    return res.status(401).json({
+    return res.status(HttpStatus.UNAUTHORIZED).json({
       message: "Unauthorized",
     });
   }
@@ -25,7 +27,7 @@ export const authenticate = (
     next();
   } catch (error) {
     console.error(error)
-    return res.status(401).json({
+    return res.status(HttpStatus.UNAUTHORIZED).json({
       message: "Invalid or expired token",
     });
   }

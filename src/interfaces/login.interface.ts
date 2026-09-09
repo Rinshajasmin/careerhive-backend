@@ -5,6 +5,7 @@ export interface ILoginUser {
     password:string
 }
 export interface LoginResponse {
-  token: string;
-  user: UserDocument;
+ accessToken: string;
+  refreshToken: string; 
+   user: UserDocument;
 }

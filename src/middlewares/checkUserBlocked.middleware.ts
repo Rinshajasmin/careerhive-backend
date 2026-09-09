@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { UserRepository } from "../repositories/user.repository";
+import { HttpStatus } from "../enums/http-status.enum";
 
 const userRepository = new UserRepository();
 
@@ -10,17 +11,22 @@ export const checkUserBlocked = async (
 ) => {
   try {
     // Get the latest user data from the database
+    if (!req.user) {
+  return res.status(HttpStatus.UNAUTHORIZED).json({
+    message: "Unauthorized",
+  });
+}
     const user = await userRepository.findById(req.user.userID);
 
     if (!user) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "User not found",
       });
     }
 
     // Check whether the user is blocked
     if (user.isBlocked) {
-      return res.status(403).json({
+      return res.status(HttpStatus.FORBIDDEN).json({
         message: "Your account has been blocked by the admin",
       });
     }
@@ -29,7 +35,7 @@ export const checkUserBlocked = async (
     next();
   } catch (error) {
     console.error(error)
-    return res.status(500).json({
+    return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Failed to verify account status",
     });
   }

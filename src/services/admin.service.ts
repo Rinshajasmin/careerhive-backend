@@ -11,7 +11,7 @@ import { UserStatus } from "../interfaces/user.interface";
 import { UserDocument } from "../models/user.model";
 import { UserRoles } from "../enums/user-role.enum";
 
-import { generateToken } from "../utils/jwt";
+import { generateAccessToken } from "../utils/jwt";
 import { UnauthorizedError } from "../errors/Unauthorized.error";
 import { NotFoundError } from "../errors/Notfound.error";
 
@@ -39,7 +39,7 @@ export class AdminService implements IAdminService {
       throw new UnauthorizedError("Invalid email or password");
     }
 
-    const token = generateToken(admin._id.toString(), UserRoles.ADMIN);
+    const token = generateAccessToken(admin._id.toString(), UserRoles.ADMIN);
 
     return {
       token,

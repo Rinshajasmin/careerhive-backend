@@ -3,7 +3,7 @@ import { IVerifyOtp } from "../interfaces/verify-otp.interface";
 import { IOtpService } from "../interfaces/services/otp-service.interface";
 import { generateOtp } from "../utils/otp";
 import { IUserRepository } from "../interfaces/repositories/user-repository.interface";
-import {emailService} from "./email.service";
+//import {emailService} from "./email.service";
 import { IEmailVerificationRepository } from "../interfaces/repositories/email-verification-repository.interface";
 import { IEmailService } from "../interfaces/services/email-service.interface";
 import { NotFoundError } from "../errors/Notfound.error";

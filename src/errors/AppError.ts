@@ -1,7 +1,9 @@
-export class AppError extends Error {
-  statusCode: number;
+import { HttpStatus } from "../enums/http-status.enum";
 
-  constructor(message: string, statusCode: number) {
+export class AppError extends Error {
+  statusCode: HttpStatus;
+
+  constructor(message: string, statusCode: HttpStatus) {
     super(message);
     this.statusCode = statusCode;
     this.name = "AppError";
